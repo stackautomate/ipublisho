@@ -217,11 +217,17 @@
 .about-close { padding-top: 72px; padding-bottom: 76px; }
 .about-close .sales-close-content > .eyebrow { margin-bottom: 16px; }
 .about-close .sales-close-actions { margin-top: 8px; }
+.about-retail { padding: 78px 0; background: var(--paper-deep); }
+.about-retail-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(36px, 7vw, 90px); }
+.about-retail-inner h2 { max-width: 500px; margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.6rem); }
+.about-retail-copy p { max-width: 700px; margin-bottom: 24px; color: var(--muted); font-size: 17px; }
 @media (max-width: 800px) {
 	.about-brand-hero { padding-top: 64px; padding-bottom: 62px; }
 	.about-brand-layout { grid-template-columns: 1fr; gap: 30px; }
 	.about-brand-layout h1 { font-size: clamp(2.7rem, 9vw, 4rem); }
 	.about-story { max-width: 700px; }
+	.about-retail { padding: 64px 0; }
+	.about-retail-inner { grid-template-columns: 1fr; gap: 24px; }
 	.about-objectives, .about-advantage { padding-top: 68px; padding-bottom: 72px; }
 }
 /* Books navigation dropdown */
