@@ -9,6 +9,65 @@ const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 menuToggle.addEventListener('click', () => { const isOpen = siteNav.classList.toggle('is-open'); menuToggle.setAttribute('aria-expanded', String(isOpen)); });
 
+const homeSlider = document.querySelector('[data-home-slider]');
+if (homeSlider) {
+	const slides = [...homeSlider.querySelectorAll('[data-slide]')];
+	const tabs = [...homeSlider.querySelectorAll('[data-slide-tab]')];
+	let activeSlide = 0;
+	let advanceTimer;
+	let touchStartX = null;
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	const showSlide = (index) => {
+		activeSlide = (index + slides.length) % slides.length;
+		slides.forEach((slide, slideIndex) => {
+			const isActive = slideIndex === activeSlide;
+			slide.classList.toggle('is-active', isActive);
+			slide.setAttribute('aria-hidden', String(!isActive));
+			slide.inert = !isActive;
+			tabs[slideIndex].classList.toggle('is-active', isActive);
+			tabs[slideIndex].setAttribute('aria-selected', String(isActive));
+			tabs[slideIndex].tabIndex = isActive ? 0 : -1;
+		});
+	};
+
+	const stopAutoAdvance = () => window.clearInterval(advanceTimer);
+	const startAutoAdvance = () => {
+		stopAutoAdvance();
+		if (!reducedMotion && !document.hidden && !homeSlider.matches(':hover') && !homeSlider.contains(document.activeElement)) {
+			advanceTimer = window.setInterval(() => showSlide(activeSlide + 1), 6000);
+		}
+	};
+
+	tabs.forEach((tab, index) => {
+		tab.addEventListener('click', () => { showSlide(index); startAutoAdvance(); });
+		tab.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
+				event.preventDefault();
+				const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+				tabs[nextIndex].focus();
+				tabs[nextIndex].click();
+			}
+		});
+	});
+
+	homeSlider.querySelector('[data-slider-previous]').addEventListener('click', () => { showSlide(activeSlide - 1); startAutoAdvance(); });
+	homeSlider.querySelector('[data-slider-next]').addEventListener('click', () => { showSlide(activeSlide + 1); startAutoAdvance(); });
+	homeSlider.addEventListener('mouseenter', stopAutoAdvance);
+	homeSlider.addEventListener('mouseleave', startAutoAdvance);
+	homeSlider.addEventListener('focusin', stopAutoAdvance);
+	homeSlider.addEventListener('focusout', (event) => { if (!homeSlider.contains(event.relatedTarget)) startAutoAdvance(); });
+	homeSlider.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+	homeSlider.addEventListener('touchend', (event) => {
+		if (touchStartX === null) return;
+		const swipeDistance = event.changedTouches[0].clientX - touchStartX;
+		if (Math.abs(swipeDistance) > 50) { showSlide(activeSlide + (swipeDistance < 0 ? 1 : -1)); startAutoAdvance(); }
+		touchStartX = null;
+	}, { passive: true });
+	document.addEventListener('visibilitychange', startAutoAdvance);
+	startAutoAdvance();
+}
+
 document.addEventListener("DOMContentLoaded", function() {
 	let amazonDomain = 'amazon.com';
 	try {
