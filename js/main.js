@@ -1,13 +1,45 @@
 if (location.hostname === 'ipublisho.com' && /\/index\.html$/.test(location.pathname)) location.replace('https://ipublisho.com/');
 const currentPage = document.body.dataset.page || window.location.pathname.split('/').pop() || 'index.html';
-const header = `<header class="site-header"><div class="nav-wrap"><a class="logo" href="index.html" aria-label="iPublisho home"><img src="images/ipublisho-logo.svg" alt="iPublisho"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html" data-page="index.html">Home</a><a href="books-publications.html" data-page="books-publications.html">All Books</a><a href="north-pole-mystery.html" data-page="north-pole-mystery.html">North Pole Mystery</a><a href="puberty-journal.html" data-page="puberty-journal.html">Puberty Journal</a><a href="about-us.html" data-page="about-us.html">About</a></nav></div></header>`;
-const footer = `<footer class="site-footer"><div class="shell"><div class="footer-top"><div><a href="index.html"><img class="footer-logo" src="images/ipublisho-logo.svg" alt="iPublisho"></a><p class="footer-intro">iPublisho creates screen-free interactive story puzzles and keepsake journals for curious kids and growing families.</p></div><div class="footer-links"><div class="footer-column"><strong>Explore</strong><a href="index.html">Home</a><a href="books-publications.html">All Books</a><a href="north-pole-mystery.html">North Pole Mystery</a><a href="puberty-journal.html">Puberty Journal</a><a href="about-us.html">About</a><a href="https://www.amazon.com/author/ipublisho" target="_blank" rel="noopener noreferrer">Follow on Amazon</a></div><div class="footer-column"><strong>Read</strong><a href="privacy-policy.html">Privacy policy</a><a href="legal-disclaimer.html">Legal disclaimer</a><a href="data-deletion.html">Data deletion</a></div><div class="footer-column"><strong>Say hello</strong><a href="mailto:info@ipublisho.com">info@ipublisho.com</a><div class="socials"><a href="https://www.facebook.com/ipublisho/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.3 0-5 1.9-5 5v3H6v4h3v8h4v-8h3.5l.5-4H13V9c0-.7.3-1 1-1Z" fill="currentColor" stroke="none"/></svg></a><a href="https://x.com/ipublisho/" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></a><a href="https://www.instagram.com/ipublisho/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.pinterest.com/ipublisho/" aria-label="Pinterest"><svg class="social-pinterest" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7.7 7.7 0 0 0-2.8 14.9c-.1-1.3 0-2.8.3-4l1-4.1s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.5 2 1.6 2 1.9 0 3.2-2 3.2-4.8 0-2.5-1.8-4.3-4.5-4.3-3.1 0-5 2.3-5 4.8 0 .9.3 1.8.8 2.3.1.1.1.2.1.4l-.3 1.1c-.1.4-.4.5-.7.3-1.3-.6-2-2.4-2-4.4 0-3.7 2.7-7.9 8.3-7.9 4.4 0 7.5 3.2 7.5 7.4 0 4.4-2.8 8-6.7 8-1.3 0-2.5-.7-2.9-1.5l-.8 3.1c-.3 1.2-1.1 2.5-1.6 3.4A9 9 0 1 0 12 3Z"/></svg></a></div></div></div></div><div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} iPublisho. All rights reserved.</span><span>Made for curious minds.</span></div></div></footer>`;
+const header = `<header class="site-header"><div class="nav-wrap"><a class="logo" href="index.html" aria-label="iPublisho home"><img src="images/ipublisho-logo.svg" alt="iPublisho"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html" data-page="index.html">Home</a><a href="books-publications.html" data-page="books-publications.html">All Books</a><a href="wordstrokes-puzzle-book-volume-1.html" data-page="wordstrokes-puzzle-book-volume-1.html">WORDSTROKES™</a><a href="north-pole-mystery.html" data-page="north-pole-mystery.html">North Pole Mystery</a><a href="puberty-journal.html" data-page="puberty-journal.html">Puberty Journal</a><a href="about-us.html" data-page="about-us.html">About</a></nav></div></header>`;
+const footer = `<footer class="site-footer"><div class="shell"><div class="footer-top"><div><a href="index.html"><img class="footer-logo" src="images/ipublisho-logo.svg" alt="iPublisho"></a><p class="footer-intro">iPublisho creates screen-free interactive story puzzles and keepsake journals for curious kids and growing families.</p></div><div class="footer-links"><div class="footer-column"><strong>Explore</strong><a href="index.html">Home</a><a href="books-publications.html">All Books</a><a href="wordstrokes-puzzle-book-volume-1.html">WORDSTROKES™ Puzzle Book: Volume 1</a><a href="north-pole-mystery.html">The Mystery of the Missing North Pole Key</a><a href="puberty-journal.html">Puberty Journal for Girls</a><a href="about-us.html">About</a><a href="https://www.amazon.com/author/ipublisho" target="_blank" rel="noopener noreferrer">Follow on Amazon</a></div><div class="footer-column"><strong>Read</strong><a href="privacy-policy.html">Privacy policy</a><a href="legal-disclaimer.html">Legal disclaimer</a><a href="data-deletion.html">Data deletion</a></div><div class="footer-column"><strong>Say hello</strong><a href="mailto:info@ipublisho.com">info@ipublisho.com</a><div class="socials"><a href="https://www.facebook.com/ipublisho/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.3 0-5 1.9-5 5v3H6v4h3v8h4v-8h3.5l.5-4H13V9c0-.7.3-1 1-1Z" fill="currentColor" stroke="none"/></svg></a><a href="https://x.com/ipublisho/" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></a><a href="https://www.instagram.com/ipublisho/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.pinterest.com/ipublisho/" aria-label="Pinterest"><svg class="social-pinterest" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7.7 7.7 0 0 0-2.8 14.9c-.1-1.3 0-2.8.3-4l1-4.1s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.5 2 1.6 2 1.9 0 3.2-2 3.2-4.8 0-2.5-1.8-4.3-4.5-4.3-3.1 0-5 2.3-5 4.8 0 .9.3 1.8.8 2.3.1.1.1.2.1.4l-.3 1.1c-.1.4-.4.5-.7.3-1.3-.6-2-2.4-2-4.4 0-3.7 2.7-7.9 8.3-7.9 4.4 0 7.5 3.2 7.5 7.4 0 4.4-2.8 8-6.7 8-1.3 0-2.5-.7-2.9-1.5l-.8 3.1c-.3 1.2-1.1 2.5-1.6 3.4A9 9 0 1 0 12 3Z"/></svg></a></div></div></div></div><div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} iPublisho. All rights reserved.</span><span>Made for curious minds.</span></div></div></footer>`;
 document.querySelector('[data-site-header]').innerHTML = header;
 document.querySelector('[data-site-footer]').innerHTML = footer;
 document.querySelectorAll('.site-nav a[data-page]').forEach((link) => { if (link.dataset.page === currentPage) link.setAttribute('aria-current', 'page'); });
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 menuToggle.addEventListener('click', () => { const isOpen = siteNav.classList.toggle('is-open'); menuToggle.setAttribute('aria-expanded', String(isOpen)); });
+siteNav.querySelectorAll('a').forEach((link) => {
+	link.addEventListener('click', () => {
+		siteNav.classList.remove('is-open');
+		menuToggle.setAttribute('aria-expanded', 'false');
+	});
+});
+
+const wordstrokesPuzzle = document.querySelector('[data-wordstrokes-puzzle]');
+if (wordstrokesPuzzle) {
+	const revealButton = wordstrokesPuzzle.querySelector('[data-reveal-answer]');
+	const answer = wordstrokesPuzzle.querySelector('#wordstrokes-answer');
+	const hideButton = wordstrokesPuzzle.querySelector('[data-hide-answer]');
+
+	revealButton.addEventListener('click', () => {
+		revealButton.hidden = true;
+		revealButton.setAttribute('aria-expanded', 'true');
+		answer.hidden = false;
+		answer.classList.remove('is-visible');
+		window.requestAnimationFrame(() => {
+			answer.classList.add('is-visible');
+			hideButton.focus();
+		});
+	});
+
+	hideButton.addEventListener('click', () => {
+		answer.hidden = true;
+		answer.classList.remove('is-visible');
+		revealButton.hidden = false;
+		revealButton.setAttribute('aria-expanded', 'false');
+		revealButton.focus();
+	});
+}
 
 const homeSlider = document.querySelector('[data-home-slider]');
 if (homeSlider) {
@@ -92,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	}
 
 	const ctaButtons = document.querySelectorAll('.amazon-cta-button, a[href*="amazon."]');
+	// TODO: Replace B0HV3Z6ZVV with live KDP ASIN
 	ctaButtons.forEach(button => {
 		const asin = button.dataset.asin || button.href.match(/\/dp\/([A-Z0-9]{10})/i)?.[1];
 		if (asin) button.href = `https://${amazonDomain}/dp/${asin}`;
